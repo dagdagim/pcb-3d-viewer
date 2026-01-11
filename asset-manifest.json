@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/pcb-3d-viewer/static/css/main.6cb67fcc.css",
+    "main.js": "/pcb-3d-viewer/static/js/main.98b1e2aa.js",
+    "static/js/510.e09bfcfd.chunk.js": "/pcb-3d-viewer/static/js/510.e09bfcfd.chunk.js",
+    "index.html": "/pcb-3d-viewer/index.html",
+    "main.6cb67fcc.css.map": "/pcb-3d-viewer/static/css/main.6cb67fcc.css.map",
+    "main.98b1e2aa.js.map": "/pcb-3d-viewer/static/js/main.98b1e2aa.js.map",
+    "510.e09bfcfd.chunk.js.map": "/pcb-3d-viewer/static/js/510.e09bfcfd.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.6cb67fcc.css",
+    "static/js/main.98b1e2aa.js"
+  ]
+}
