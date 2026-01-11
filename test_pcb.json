@@ -1,0 +1,41 @@
+{
+  "board": {
+    "width": 100,
+    "height": 80,
+    "thickness": 1.6,
+    "description": "Test PCB for Import"
+  },
+  "components": [
+    {
+      "id": "test_pad_1",
+      "type": "smd_rect",
+      "pos": [-30, -20, 0.8],
+      "size": [5, 5],
+      "layer": "TOP_COPPER",
+      "rotation": 0
+    },
+    {
+      "id": "test_pad_2",
+      "type": "smd_circle",
+      "pos": [-10, -10, 0.8],
+      "size": [3, 3],
+      "layer": "TOP_COPPER",
+      "rotation": 0
+    },
+    {
+      "id": "test_trace_1",
+      "type": "path",
+      "points": [[-30, -20], [-20, -10], [-10, -10]],
+      "width": 0.5,
+      "layer": "TOP_COPPER"
+    },
+    {
+      "id": "test_hole_1",
+      "type": "through_hole",
+      "pos": [20, 20],
+      "radius": 1,
+      "depth": 1.6,
+      "plating": true
+    }
+  ]
+}
