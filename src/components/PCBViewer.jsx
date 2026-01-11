@@ -35,9 +35,12 @@ const PCBViewer = () => {
   const holeSystemRef = useRef(null);
   const raycasterRef = useRef(null);
   const transformControlRef = useRef(null);
+  const orbitControlRef = useRef(null);
   
   const [selectedObject, setSelectedObject] = useState(null);
   const [hoveredObject, setHoveredObject] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [boardState, setBoardState] = useState({
     width: 100,
     height: 80,
@@ -46,6 +49,41 @@ const PCBViewer = () => {
 
   // Initialize everything
   useEffect(() => {
+    const fitBoardToView = (camera, orbitControl) => {
+      if (!camera || !containerRef.current) return;
+
+      const { width, height } = boardState;
+      const radius = Math.max(width, height) * 0.6;
+      const fov = (camera.fov * Math.PI) / 180;
+      const dist = (radius / Math.sin(fov / 2)) * 1.1;
+
+      camera.position.set(0, radius * 0.35, dist);
+      camera.lookAt(0, 0, 0);
+
+      if (orbitControl?.controls) {
+        orbitControl.controls.target.set(0, 0, 0);
+        orbitControl.controls.minDistance = radius * 0.4;
+        orbitControl.controls.maxDistance = radius * 6;
+        orbitControl.controls.update();
+      }
+    };
+
+    const updateViewportState = () => {
+      const isSmall = window.innerWidth <= 900;
+      setIsMobile(isSmall);
+      setIsSidebarOpen(!isSmall);
+    };
+
+    updateViewportState();
+    window.addEventListener('resize', updateViewportState);
+    const handleResize = () => {
+      if (!rendererRef.current || !containerRef.current) return;
+      const { clientWidth, clientHeight } = containerRef.current;
+      rendererRef.current.resize(clientWidth, clientHeight);
+      fitBoardToView(rendererRef.current.camera, orbitControlRef.current);
+    };
+    window.addEventListener('resize', handleResize);
+
     console.log('🚀 PCBViewer mounting...');
 
     if (!containerRef.current) {
@@ -171,6 +209,9 @@ const PCBViewer = () => {
     transformControlRef.current = transformControl;
 
     const orbitControl = new PCBOrbitControl(camera, renderer.domElement);
+    orbitControlRef.current = orbitControl;
+
+    fitBoardToView(camera, orbitControl);
 
     // Setup event callbacks
     raycaster.onHover = (object, oldObject) => {
@@ -218,6 +259,8 @@ const PCBViewer = () => {
       holeSystem.dispose();
       layerManager.disposeAll();
       pcbRenderer.dispose();
+      window.removeEventListener('resize', updateViewportState);
+      window.removeEventListener('resize', handleResize);
     };
   }, []);
 
@@ -659,7 +702,7 @@ const PCBViewer = () => {
   }, []);
 
   return (
-    <div style={{ display: 'flex', height: '100vh' }}>
+    <div className="viewer-shell">
       <Sidebar 
         selectedObject={selectedObject}
         hoveredObject={hoveredObject}
@@ -668,14 +711,23 @@ const PCBViewer = () => {
         onDemoImport={handleDemoImport}
         onDebugScene={debugScene}
         onClearSelection={handleClearSelection}
+        isMobile={isMobile}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
       />
       <div 
         ref={containerRef} 
-        style={{ 
-          flex: 1,
-          position: 'relative'
-        }}
+        className="viewer-canvas"
       >
+        {isMobile && (
+          <button
+            className="mobile-sidebar-toggle"
+            onClick={() => setIsSidebarOpen((open) => !open)}
+            aria-label="Toggle controls"
+          >
+            {isSidebarOpen ? 'Hide Controls' : 'Show Controls'}
+          </button>
+        )}
         {rendererRef.current?.renderer && (
           <PerformanceMonitor renderer={rendererRef.current.renderer} />
         )}

@@ -327,6 +327,45 @@ main > div:last-child {
   position: relative;
 }
 
+.viewer-shell {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  min-height: calc(100vh - 240px);
+}
+
+.viewer-canvas {
+  flex: 1;
+  position: relative;
+  min-height: 400px;
+  height: 100%;
+  background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.08), transparent 25%),
+    radial-gradient(circle at 80% 0%, rgba(99, 102, 241, 0.08), transparent 20%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9));
+}
+
+.mobile-sidebar-toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 12;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  display: none;
+}
+
+.mobile-sidebar-toggle:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
 /* Footer */
 footer {
   padding: 15px 30px;
@@ -377,11 +416,87 @@ footer {
 }
 
 @media (max-width: 768px) {
-  .sidebar {
-    width: 280px;
-    padding: 20px;
+  body {
+    overflow-x: hidden;
   }
-  
+
+  .App-header {
+    padding: 12px 14px;
+  }
+
+  .App-header h1 {
+    font-size: 22px;
+    line-height: 1.1;
+  }
+
+  .App-header p {
+    font-size: 14px;
+    line-height: 1.35;
+    max-width: 70ch;
+  }
+
+  .tech-badges {
+    gap: 6px;
+  }
+
+  .badge {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .viewer-shell {
+    flex-direction: column;
+    min-height: calc(100vh - 190px);
+  }
+
+  .viewer-canvas {
+    min-height: 65vh;
+  }
+
+  .sidebar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: min(360px, 90vw);
+    padding: 18px;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    z-index: 11;
+    opacity: 0.98;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    pointer-events: none;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .sidebar-header {
+    padding-right: 28px;
+  }
+
+  .sidebar-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: rgba(15, 23, 42, 0.95);
+    color: #e2e8f0;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
   .controls-grid {
     grid-template-columns: 1fr;
   }
@@ -392,6 +507,34 @@ footer {
   
   .stats-footer {
     grid-template-columns: 1fr;
+  }
+
+  .mobile-sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 15;
+  }
+
+  footer {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .footer-stats {
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .performance-monitor {
+    top: 12px;
+    right: 12px;
+    min-width: 180px;
+    padding: 12px;
   }
 }
 /* Performance Monitor Styles */

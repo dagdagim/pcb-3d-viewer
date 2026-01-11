@@ -7,7 +7,10 @@ const Sidebar = ({
   onExport,
   onImport,
   onDemoImport,
-  onClearSelection
+  onClearSelection,
+  isMobile = false,
+  isOpen = true,
+  onClose
 }) => {
   const [importKey, setImportKey] = useState(0);
 
@@ -89,7 +92,15 @@ const Sidebar = ({
       .replace(/([A-Z])/g, ' $1');
 
   return (
-    <div className="sidebar">
+    <div
+      className={`sidebar${isMobile ? ' sidebar-mobile' : ''}${isOpen ? ' open' : ''}`}
+      aria-hidden={!isOpen}
+    >
+      {isMobile && (
+        <button className="sidebar-close" onClick={onClose} aria-label="Close controls">
+          ✕
+        </button>
+      )}
       <div className="sidebar-header">
         <h2>PCB Inspector</h2>
         <div className="selection-status">
